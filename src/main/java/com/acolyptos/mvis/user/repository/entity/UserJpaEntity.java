@@ -58,13 +58,15 @@ public abstract class UserJpaEntity {
   @Column(name = "updated_at", unique = false, nullable = false, updatable = true)
   private Instant updatedAt;
 
-  protected UserJpaEntity() {
-  }
+  protected UserJpaEntity() {}
 
   protected UserJpaEntity(
-      String username, String passwordHash,
-      String firstName, String lastName,
-      String phoneNumber, Boolean isActive) {
+      String username,
+      String passwordHash,
+      String firstName,
+      String lastName,
+      String phoneNumber,
+      Boolean isActive) {
     this.username = Objects.requireNonNull(username);
     this.passwordHash = Objects.requireNonNull(passwordHash);
     this.firstName = Objects.requireNonNull(firstName);
@@ -137,11 +139,9 @@ public abstract class UserJpaEntity {
 
   @Override
   public boolean equals(Object object) {
-    if (this == object)
-      return true;
+    if (this == object) return true;
 
-    if (!(object instanceof UserJpaEntity other))
-      return false;
+    if (!(object instanceof UserJpaEntity other)) return false;
 
     return getId() != null && getId().equals(other.getId());
   }
